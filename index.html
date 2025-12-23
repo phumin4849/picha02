@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>Good Morning Picha</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <div class="camera" onclick="openMessage()">📷</div>
+    <div class="hint">แตะกล้องเพื่อเปิดข้อความลับ 💖</div>
+
+    <div class="card" id="card">
+      <h1>☀️ Good Morning Kup พิชา</h1>
+      <h3>น่าจะตื่นไม่ทันมา Morning ก็เลย 55555</h3>
+      <div id="message"></div>
+      <button class="music-btn" onclick="toggleMusic()">🎵 เปิดเพลง</button>
+    </div>
+  </div>
+
+  <audio id="bgm" loop>
+    <source src="/WWJ - จีบอยู่เผื่อไม่รู้ (How cute!) [Lyric Video].mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const text = "อรุณสวัสดิ์นะคะพี่ชา ☀️\nหลังจากนี้จะมีไอเด็กคนนีื้มากวนบ่อยๆเเล้วนะ \nเป็นพี่ปี 4 ต้องมีเรื่องมากหมายให้เครียดเเน่เลย\nเเล้วก็คงจะไม่ค่อยจะมีเวลาด้วยใช่ไหม\nเเต่ไม่เป็นไรเดะเด็กคนนี้จะหาเวลามาคุยให้ได้\nเชื่อได้เลยไม่ปวดหัวกว่าเดินก็ต้องยิ้มบ้างเเหละ555555 ❤️";
+    const messageEl = document.getElementById('message');
+    const card = document.getElementById('card');
+    let index = 0;
+    let opened = false;
+
+    function openMessage() {
+      if (opened) return;
+      opened = true;
+      card.style.display = 'block';
+      typePop();
+    }
+
+    function typePop() {
+      if (index < text.length) {
+        const ch = text[index];
+        if (ch === '\n') {
+          messageEl.innerHTML += '<br>';
+        } else {
+          const span = document.createElement('span');
+          span.textContent = ch;
+          messageEl.appendChild(span);
+        }
+        index++;
+        setTimeout(typePop, 80);
+      }
+    }
+
+    const bgm = document.getElementById('bgm');
+    let playing = false;
+
+    function toggleMusic() {
+      if (!playing) {
+        bgm.play();
+        playing = true;
+        document.querySelector('.music-btn').textContent = '⏸️ หยุดเพลง';
+      } else {
+        bgm.pause();
+        playing = false;
+        document.querySelector('.music-btn').textContent = '🎵 เปิดเพลง';
+      }
+    }
+  </script>
+
+</body>
+</html>
+
