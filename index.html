@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>Good Morning Picha</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <div class="camera" onclick="openMessage()">📷</div>
+    <div class="hint">แตะกล้องเพื่อเปิดข้อความลับ 💖</div>
+
+    <div class="card" id="card">
+      <h1>☀️ Good Morning พิชา</h1>
+      <div id="message"></div>
+      <button class="music-btn" onclick="toggleMusic()">🎵 เปิดเพลง</button>
+    </div>
+  </div>
+
+  <audio id="bgm" loop>
+    <source src="/WWJ - จีบอยู่เผื่อไม่รู้ (How cute!) [Lyric Video].mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const text = "อรุณสวัสดิ์นะคะพี่ชา ☀️\nหลังจากนี้จะมีไอเด็กคนนีื้มากวนบ่อยๆเเล้วนะ \nไม่รู้ที่ผ่านมาเป็นยังไงเเต่ว่า\nหลังจากนี้จทำให้ยิ้มทุกวันเลย\nไม่รู้ว่าต้องจีบยังไงแต่จะค่อยเป็นคน\nที่รับฟังในทุกๆเรื่องที่อยากจะเล่าเลยงับ ❤️";
+
+    const messageEl = document.getElementById('message');
+    const card = document.getElementById('card');
+    let index = 0;
+    let opened = false;
+
+    function openMessage() {
+      if (opened) return;
+      opened = true;
+      card.style.display = 'block';
+      typePop();
+    }
+
+    function typePop() {
+      if (index < text.length) {
+        const ch = text[index];
+        if (ch === '\n') {
+          messageEl.innerHTML += '<br>';
+        } else {
+          const span = document.createElement('span');
+          span.textContent = ch;
+          messageEl.appendChild(span);
+        }
+        index++;
+        setTimeout(typePop, 80);
+      }
+    }
+
+    const bgm = document.getElementById('bgm');
+    let playing = false;
+
+    function toggleMusic() {
+      if (!playing) {
+        bgm.play();
+        playing = true;
+        document.querySelector('.music-btn').textContent = '⏸️ หยุดเพลง';
+      } else {
+        bgm.pause();
+        playing = false;
+        document.querySelector('.music-btn').textContent = '🎵 เปิดเพลง';
+      }
+    }
+  </script>
+
+</body>
+</html>
+
